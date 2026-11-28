@@ -195,6 +195,17 @@ function selfie(id: string, fromJoin = false): void {
   startCamera();
 }
 
+/* וי מונפש: הטבעת נמתחת, העיגול מתמלא זהב, הוי נכתב, וניצוצות מתפזרים */
+const TICK = `<div class="tick" aria-hidden="true">
+  <span class="wave"></span><span class="wave w2"></span>
+  ${Array.from({ length: 10 }, (_, i) => `<i class="spark" style="--a:${i * 36}deg;--d:${i % 2 ? 74 : 92}px"></i>`).join('')}
+  <svg viewBox="0 0 100 100">
+    <circle class="ring" cx="50" cy="50" r="46"/>
+    <circle class="fill" cx="50" cy="50" r="46"/>
+    <path class="mark" d="M29 52 L44 66 L72 36"/>
+  </svg>
+</div>`;
+
 /* 4. כפתור ההצטרפות */
 async function joinScreen(): Promise<void> {
   const people = loadPeople();
@@ -215,8 +226,8 @@ async function joinScreen(): Promise<void> {
   const action = main.joined
     ? `<div class="locked">כבר בנבחרת השגרירים · השגריר ה-${main.join_seq}</div>`
     : isOpen
-      ? `<button class="join" data-join>אני מצטרף להיות שגריר של תורה והלכה</button>`
-      : `<div class="locked">${MESSAGES.join_closed}</div>`;
+      ? `<button class="join" data-join>הצטרפות לנבחרת השגרירים</button>`
+      : `<div class="checked" role="status">${TICK}<p>${MESSAGES.join_closed}</p></div>`;
 
   const el = show(`
     <div class="steps"><i class="on"></i><i class="on"></i><i class="on"></i></div>
@@ -346,7 +357,7 @@ onWall({
   settings(open) {
     if (open === isOpen) return;
     isOpen = open;
-    if (app.querySelector('.join, .locked')) joinScreen();
+    if (app.querySelector('.join, .locked, .checked')) joinScreen();
   },
   removed: () => { void checkDeleted(); },
 });
