@@ -40,10 +40,9 @@ function welcome(notice = ''): void {
   const el = show(`
     ${LOGOS}
     ${notice ? `<p class="notice" role="status">${notice}</p>` : ''}
-    <h1 class="t xl">נבחרת<br>השגרירים</h1>
-    <p class="sub">מאירים את הארץ<br>בנקודות של תורה</p>
+    <h1 class="t xl">ברוכים הבאים<br>לכנס הבוגרים</h1>
+    <p class="sub">צ'ק אין</p>
     <div class="glow"><i></i></div>
-    <p class="muted">הרשמה של דקה, ותמונה שתופיע על המסך הגדול</p>
     <button class="btn gold" data-go="details">להרשמה</button>
     <button class="link" data-go="recover">כבר נרשמתי</button>`);
   el.querySelector('[data-go="details"]')!.addEventListener('click', () => details());
