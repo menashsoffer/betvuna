@@ -216,7 +216,7 @@ async function joinScreen(): Promise<void> {
     ? `<div class="locked">כבר בנבחרת השגרירים · השגריר ה-${main.join_seq}</div>`
     : isOpen
       ? `<button class="join" data-join>אני מצטרף להיות שגריר של תורה והלכה</button>`
-      : `<div class="locked">${MESSAGES.join_closed}</div>`;
+      : `<div class="checked" role="status"><span class="tick" aria-hidden="true">✓</span><p>${MESSAGES.join_closed}</p></div>`;
 
   const el = show(`
     <div class="steps"><i class="on"></i><i class="on"></i><i class="on"></i></div>

@@ -75,6 +75,10 @@ form { display: flex; flex-direction: column; gap: 12px; }
 .join:disabled { animation: none; filter: grayscale(.6); opacity: .7; }
 @keyframes pulse { 50% { box-shadow: 0 0 0 2px #f6d58e, 0 0 60px rgba(246,213,142,.85); } }
 .locked { text-align: center; border: 1px dashed rgba(227,180,90,.5); border-radius: 18px; padding: 18px; line-height: 1.6; }
+.checked { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
+.checked .tick { width: 96px; height: 96px; border-radius: 50%; display: grid; place-items: center; font-size: 3.4rem; font-weight: 700; line-height: 1; color: #1a1406; background: linear-gradient(180deg, #f6d68c, #dca84e); box-shadow: 0 0 34px rgba(227,180,90,.45); animation: tick-in .5s cubic-bezier(.2,1.4,.4,1) both; }
+.checked p { margin: 0; font-size: 1.45rem; font-weight: 700; color: var(--gold); }
+@keyframes tick-in { from { transform: scale(.3); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 .who { display: flex; flex-direction: column; gap: 8px; }
 .who h3 { margin: 6px 0 0; font-size: .95rem; color: var(--muted); font-weight: 500; }
 .who .row { display: flex; align-items: center; gap: 10px; background: rgba(255,255,255,.05); border: 1px solid var(--line); border-radius: 14px; padding: 9px 11px; }
