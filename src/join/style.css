@@ -75,10 +75,27 @@ form { display: flex; flex-direction: column; gap: 12px; }
 .join:disabled { animation: none; filter: grayscale(.6); opacity: .7; }
 @keyframes pulse { 50% { box-shadow: 0 0 0 2px #f6d58e, 0 0 60px rgba(246,213,142,.85); } }
 .locked { text-align: center; border: 1px dashed rgba(227,180,90,.5); border-radius: 18px; padding: 18px; line-height: 1.6; }
-.checked { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
-.checked .tick { width: 96px; height: 96px; border-radius: 50%; display: grid; place-items: center; font-size: 3.4rem; font-weight: 700; line-height: 1; color: #1a1406; background: linear-gradient(180deg, #f6d68c, #dca84e); box-shadow: 0 0 34px rgba(227,180,90,.45); animation: tick-in .5s cubic-bezier(.2,1.4,.4,1) both; }
-.checked p { margin: 0; font-size: 1.45rem; font-weight: 700; color: var(--gold); }
-@keyframes tick-in { from { transform: scale(.3); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.checked { display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; }
+.checked p { margin: 0; font-size: 1.45rem; font-weight: 700; color: var(--gold); animation: tick-text .6s 1.15s ease-out both; }
+.tick { position: relative; width: 128px; height: 128px; }
+.tick { isolation: isolate; }
+.tick svg { position: relative; width: 100%; height: 100%; overflow: visible; }
+.tick .ring { fill: none; stroke: var(--gold2); stroke-width: 4; stroke-linecap: round; stroke-dasharray: 290; stroke-dashoffset: 290; transform: rotate(-90deg); transform-origin: 50% 50%; animation: tick-draw .55s ease-in-out forwards; }
+.tick .fill { fill: var(--gold); transform-origin: 50% 50%; transform: scale(0); animation: tick-pop .5s .5s cubic-bezier(.2,1.6,.4,1) forwards; }
+.tick .mark { fill: none; stroke: #1a1406; stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 70; stroke-dashoffset: 70; animation: tick-draw .4s .85s cubic-bezier(.6,0,.3,1) forwards; }
+.tick .wave { position: absolute; inset: 0; border-radius: 50%; border: 3px solid var(--gold2); opacity: 0; animation: tick-wave 1s .75s ease-out forwards; }
+.tick .wave.w2 { animation-delay: .95s; border-width: 2px; }
+.tick .spark { position: absolute; left: 50%; top: 50%; width: 10px; height: 10px; margin: -5px; border-radius: 50%; background: var(--gold2); box-shadow: 0 0 8px var(--gold); opacity: 0; transform: rotate(var(--a)); animation: tick-spark .8s .8s ease-out forwards; }
+.tick::after { content: ""; position: absolute; inset: -28px; border-radius: 50%; z-index: -1; background: radial-gradient(closest-side, rgba(227,180,90,.45), transparent); opacity: 0; animation: tick-glow 2.4s 1.3s ease-in-out infinite; }
+@keyframes tick-draw { to { stroke-dashoffset: 0; } }
+@keyframes tick-pop { to { transform: scale(1); } }
+@keyframes tick-wave { 0% { opacity: .9; transform: scale(1); } 100% { opacity: 0; transform: scale(2.1); } }
+@keyframes tick-spark { 0% { opacity: 1; transform: rotate(var(--a)) translateY(0) scale(1); } 100% { opacity: 0; transform: rotate(var(--a)) translateY(calc(-1 * var(--d))) scale(.3); } }
+@keyframes tick-glow { 0%, 100% { opacity: .35; } 50% { opacity: 1; } }
+@keyframes tick-text { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .tick *, .tick::after, .checked p { animation-duration: 1ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; }
+}
 .who { display: flex; flex-direction: column; gap: 8px; }
 .who h3 { margin: 6px 0 0; font-size: .95rem; color: var(--muted); font-weight: 500; }
 .who .row { display: flex; align-items: center; gap: 10px; background: rgba(255,255,255,.05); border: 1px solid var(--line); border-radius: 14px; padding: 9px 11px; }
